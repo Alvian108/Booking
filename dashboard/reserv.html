@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Reservasi - Hotel Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d62d9;
+            --secondary: #6c5ce7;
+            --success: #38a169;
+            --warning: #dd6b20;
+            --danger: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --gray: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2f855a;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #c05621;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        .stat-icon.primary {
+            background: rgba(26, 115, 232, 0.1);
+            color: var(--primary);
+        }
+
+        .stat-icon.success {
+            background: rgba(56, 161, 105, 0.1);
+            color: var(--success);
+        }
+
+        .stat-icon.warning {
+            background: rgba(221, 107, 32, 0.1);
+            color: var(--warning);
+        }
+
+        .stat-icon.danger {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-info h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Table Styles */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status.confirmed {
+            background: rgba(56, 161, 105, 0.1);
+            color: var(--success);
+        }
+
+        .status.pending {
+            background: rgba(221, 107, 32, 0.1);
+            color: var(--warning);
+        }
+
+        .status.cancelled {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger);
+        }
+
+        .status.checked-in {
+            background: rgba(26, 115, 232, 0.1);
+            color: var(--primary);
+        }
+
+        .status.checked-out {
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--secondary);
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .badge.primary {
+            background: rgba(26, 115, 232, 0.1);
+            color: var(--primary);
+        }
+
+        .badge.success {
+            background: rgba(56, 161, 105, 0.1);
+            color: var(--success);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Calendar View */
+        .calendar-view {
+            display: none;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e2e8f0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .calendar-day {
+            background: white;
+            padding: 10px;
+            min-height: 120px;
+            font-size: 14px;
+        }
+
+        .calendar-day.header {
+            background: #f8f9fa;
+            font-weight: 600;
+            text-align: center;
+            padding: 15px 10px;
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .reservation-item {
+            background: var(--primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .reservation-item.cancelled {
+            background: var(--danger);
+            opacity: 0.7;
+        }
+
+        .reservation-item.checked-in {
+            background: var(--success);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        /* View Toggle */
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .view-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Price Calculation */
+        .price-calculation {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .price-total {
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+            margin-top: 8px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <h1>Hotel<span>Booking</span></h1>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">AS</div>
+                <span>Ahmad Sopian</span>
+            </div>
+        </header>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2><i class="fas fa-calendar-check"></i> Manajemen Reservasi</h2>
+            <button class="btn btn-primary" id="add-reservation-btn">
+                <i class="fas fa-plus"></i> Reservasi Baru
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon primary">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="total-reservations">0</h3>
+                    <p>Total Reservasi</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="confirmed-reservations">0</h3>
+                    <p>Dikonfirmasi</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="pending-reservations">0</h3>
+                    <p>Menunggu</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon danger">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="cancelled-reservations">0</h3>
+                    <p>Dibatalkan</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="filter-status">Status Reservasi</label>
+                    <select id="filter-status">
+                        <option value="">Semua Status</option>
+                        <option value="pending">Menunggu</option>
+                        <option value="confirmed">Dikonfirmasi</option>
+                        <option value="checked-in">Check-in</option>
+                        <option value="checked-out">Check-out</option>
+                        <option value="cancelled">Dibatalkan</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-date">Tanggal Check-in</label>
+                    <input type="date" id="filter-date">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-room">Tipe Kamar</label>
+                    <select id="filter-room">
+                        <option value="">Semua Tipe</option>
+                        <option value="standard">Standard</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="suite">Suite</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="btn btn-outline" id="reset-filter">
+                        <i class="fas fa-redo"></i> Reset Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Toggle -->
+        <div class="view-toggle">
+            <button class="view-btn active" data-view="table">
+                <i class="fas fa-table"></i> Tabel
+            </button>
+            <button class="view-btn" data-view="calendar">
+                <i class="fas fa-calendar"></i> Kalender
+            </button>
+        </div>
+
+        <!-- Table View -->
+        <div id="table-view" class="view-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Daftar Reservasi</h3>
+                    <div>
+                        <input type="text" id="search-reservation" placeholder="Cari reservasi..." style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 5px; width: 250px;">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="reservations-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Reservasi</th>
+                                    <th>Pelanggan</th>
+                                    <th>Kamar</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reservations-table-body">
+                                <!-- Data reservasi akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar View -->
+        <div id="calendar-view" class="view-content calendar-view">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Kalender Reservasi</h3>
+                    <div class="calendar-nav">
+                        <button class="btn btn-outline btn-sm" id="prev-month">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h4 id="current-month">Juni 2023</h4>
+                        <button class="btn btn-outline btn-sm" id="next-month">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Kalender akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Reservasi -->
+    <div id="reservation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="reservation-modal-title">Reservasi Baru</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reservation-form">
+                    <input type="hidden" id="reservation-id">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customer-select">Pilih Pelanggan *</label>
+                            <select id="customer-select" required>
+                                <option value="">Pilih Pelanggan</option>
+                                <!-- Options akan diisi oleh JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reservation-date">Tanggal Reservasi *</label>
+                            <input type="date" id="reservation-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="room-type">Tipe Kamar *</label>
+                            <select id="room-type" required>
+                                <option value="">Pilih Tipe Kamar</option>
+                                <option value="standard">Standard Room</option>
+                                <option value="deluxe">Deluxe Room</option>
+                                <option value="suite">Suite Room</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="room-select">Pilih Kamar *</label>
+                            <select id="room-select" required>
+                                <option value="">Pilih Kamar</option>
+                                <!-- Options akan diisi oleh JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="check-in">Check-in *</label>
+                            <input type="date" id="check-in" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="check-out">Check-out *</label>
+                            <input type="date" id="check-out" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adults">Dewasa *</label>
+                            <input type="number" id="adults" min="1" max="4" value="2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="children">Anak-anak</label>
+                            <input type="number" id="children" min="0" max="4" value="0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="special-requests">Permintaan Khusus</label>
+                        <textarea id="special-requests" rows="3" placeholder="Permintaan khusus untuk kamar..."></textarea>
+                    </div>
+                    
+                    <div class="price-calculation">
+                        <h4>Rincian Harga</h4>
+                        <div class="price-row">
+                            <span>Harga per malam:</span>
+                            <span id="price-per-night">Rp 0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Jumlah malam:</span>
+                            <span id="nights-count">0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal-price">Rp 0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Pajak (10%):</span>
+                            <span id="tax-amount">Rp 0</span>
+                        </div>
+                        <div class="price-row price-total">
+                            <span>Total:</span>
+                            <span id="total-price">Rp 0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment-status">Status Pembayaran *</label>
+                        <select id="payment-status" required>
+                            <option value="pending">Menunggu</option>
+                            <option value="paid">Lunas</option>
+                            <option value="partial">DP</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reservation-status">Status Reservasi *</label>
+                        <select id="reservation-status" required>
+                            <option value="pending">Menunggu</option>
+                            <option value="confirmed">Dikonfirmasi</option>
+                            <option value="checked-in">Check-in</option>
+                            <option value="checked-out">Check-out</option>
+                            <option value="cancelled">Dibatalkan</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-reservation">Batal</button>
+                <button class="btn btn-primary" id="save-reservation">Simpan Reservasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Reservasi -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Detail Reservasi</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="reservation-detail-content">
+                    <!-- Detail reservasi akan diisi oleh JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="close-detail">Tutup</button>
+                <button class="btn btn-primary" id="print-reservation">
+                    <i class="fas fa-print"></i> Cetak
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus reservasi <strong id="delete-reservation-id"></strong>?</p>
+                <p class="text-danger">Tindakan ini tidak dapat dibatalkan!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-delete">Batal</button>
+                <button class="btn btn-danger" id="confirm-delete">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data contoh
+        let reservations = [
+            { 
+                id: 'RES001', 
+                customerId: 'C001',
+                customerName: 'Budi Santoso',
+                customerEmail: 'budi.santoso@email.com',
+                customerPhone: '081234567890',
+                roomType: 'deluxe',
+                roomNumber: '201',
+                roomPrice: 500000,
+                checkIn: '2023-06-15',
+                checkOut: '2023-06-18',
+                adults: 2,
+                children: 0,
+                specialRequests: 'Tambah bantal',
+                paymentStatus: 'paid',
+                status: 'confirmed',
+                reservationDate: '2023-06-10',
+                totalPrice: 1500000
+            },
+            { 
+                id: 'RES002', 
+                customerId: 'C002',
+                customerName: 'Sari Indah',
+                customerEmail: 'sari.indah@email.com',
+                customerPhone: '081234567891',
+                roomType: 'suite',
+                roomNumber: '301',
+                roomPrice: 800000,
+                checkIn: '2023-06-16',
+                checkOut: '2023-06-19',
+                adults: 2,
+                children: 1,
+                specialRequests: 'Permintaan early check-in',
+                paymentStatus: 'partial',
+                status: 'pending',
+                reservationDate: '2023-06-12',
+                totalPrice: 2400000
+            },
+            { 
+                id: 'RES003', 
+                customerId: 'C003',
+                customerName: 'Rizki Pratama',
+                customerEmail: 'rizki.pratama@email.com',
+                customerPhone: '081234567892',
+                roomType: 'standard',
+                roomNumber: '101',
+                roomPrice: 300000,
+                checkIn: '2023-06-14',
+                checkOut: '2023-06-16',
+                adults: 1,
+                children: 0,
+                specialRequests: '',
+                paymentStatus: 'paid',
+                status: 'checked-out',
+                reservationDate: '2023-06-08',
+                totalPrice: 600000
+            },
+            { 
+                id: 'RES004', 
+                customerId: 'C004',
+                customerName: 'Dewi Lestari',
+                customerEmail: 'dewi.lestari@email.com',
+                customerPhone: '081234567893',
+                roomType: 'deluxe',
+                roomNumber: '202',
+                roomPrice: 500000,
+                checkIn: '2023-06-18',
+                checkOut: '2023-06-20',
+                adults: 2,
+                children: 0,
+                specialRequests: 'Kamar non-smoking',
+                paymentStatus: 'pending',
+                status: 'cancelled',
+                reservationDate: '2023-06-05',
+                totalPrice: 1000000
+            },
+            { 
+                id: 'RES005', 
+                customerId: 'C005',
+                customerName: 'Ahmad Hidayat',
+                customerEmail: 'ahmad.hidayat@email.com',
+                customerPhone: '081234567894',
+                roomType: 'deluxe',
+                roomNumber: '203',
+                roomPrice: 500000,
+                checkIn: '2023-06-20',
+                checkOut: '2023-06-22',
+                adults: 2,
+                children: 2,
+                specialRequests: 'Tambah tempat tidur tambahan',
+                paymentStatus: 'paid',
+                status: 'checked-in',
+                reservationDate: '2023-06-15',
+                totalPrice: 1000000
+            }
+        ];
+
+        let customers = [
+            { id: 'C001', firstName: 'Budi', lastName: 'Santoso', email: 'budi.santoso@email.com', phone: '081234567890' },
+            { id: 'C002', firstName: 'Sari', lastName: 'Indah', email: 'sari.indah@email.com', phone: '081234567891' },
+            { id: 'C003', firstName: 'Rizki', lastName: 'Pratama', email: 'rizki.pratama@email.com', phone: '081234567892' },
+            { id: 'C004', firstName: 'Dewi', lastName: 'Lestari', email: 'dewi.lestari@email.com', phone: '081234567893' },
+            { id: 'C005', firstName: 'Ahmad', lastName: 'Hidayat', email: 'ahmad.hidayat@email.com', phone: '081234567894' }
+        ];
+
+        let rooms = [
+            { id: 'R101', number: '101', type: 'standard', price: 300000, status: 'available' },
+            { id: 'R102', number: '102', type: 'standard', price: 300000, status: 'available' },
+            { id: 'R201', number: '201', type: 'deluxe', price: 500000, status: 'occupied' },
+            { id: 'R202', number: '202', type: 'deluxe', price: 500000, status: 'available' },
+            { id: 'R203', number: '203', type: 'deluxe', price: 500000, status: 'occupied' },
+            { id: 'R301', number: '301', type: 'suite', price: 800000, status: 'occupied' },
+            { id: 'R302', number: '302', type: 'suite', price: 800000, status: 'available' }
+        ];
+
+        // Variabel global
+        let currentReservationId = null;
+        let filteredReservations = [...reservations];
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReservationsData();
+            setupEventListeners();
+            updateStats();
+            loadCustomerOptions();
+            loadCalendar();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Tombol tambah reservasi
+            document.getElementById('add-reservation-btn').addEventListener('click', openReservationModal);
+            
+            // Modal controls
+            document.getElementById('cancel-reservation').addEventListener('click', closeReservationModal);
+            document.getElementById('save-reservation').addEventListener('click', saveReservation);
+            
+            // Modal detail
+            document.getElementById('close-detail').addEventListener('click', closeDetailModal);
+            document.getElementById('print-reservation').addEventListener('click', printReservation);
+            
+            // Modal hapus
+            document.getElementById('cancel-delete').addEventListener('click', closeDeleteModal);
+            document.getElementById('confirm-delete').addEventListener('click', confirmDeleteReservation);
+            
+            // Close modal dengan tombol X
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    closeReservationModal();
+                    closeDetailModal();
+                    closeDeleteModal();
+                });
+            });
+            
+            // Close modal dengan klik di luar
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeReservationModal();
+                        closeDetailModal();
+                        closeDeleteModal();
+                    }
+                });
+            });
+            
+            // Filter
+            document.getElementById('filter-status').addEventListener('change', filterReservations);
+            document.getElementById('filter-date').addEventListener('change', filterReservations);
+            document.getElementById('filter-room').addEventListener('change', filterReservations);
+            document.getElementById('reset-filter').addEventListener('click', resetFilter);
+            
+            // Pencarian
+            document.getElementById('search-reservation').addEventListener('input', searchReservations);
+            
+            // Toggle view
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const view = this.getAttribute('data-view');
+                    switchView(view);
+                });
+            });
+            
+            // Calendar navigation
+            document.getElementById('prev-month').addEventListener('click', previousMonth);
+            document.getElementById('next-month').addEventListener('click', nextMonth);
+            
+            // Price calculation
+            document.getElementById('check-in').addEventListener('change', calculatePrice);
+            document.getElementById('check-out').addEventListener('change', calculatePrice);
+            document.getElementById('room-type').addEventListener('change', updateRoomOptions);
+        }
+
+        // Load data reservasi ke tabel
+        function loadReservationsData() {
+            loadReservationsTable();
+        }
+
+        // Load data ke tabel
+        function loadReservationsTable() {
+            const tbody = document.getElementById('reservations-table-body');
+            tbody.innerHTML = '';
+            
+            if (filteredReservations.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 30px; color: var(--gray);">
+                            <i class="fas fa-calendar-times" style="font-size: 40px; margin-bottom: 10px; display: block;"></i>
+                            <p>Tidak ada reservasi yang ditemukan</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            filteredReservations.forEach(reservation => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <strong>${reservation.id}</strong>
+                        <div style="color: var(--gray); font-size: 12px; margin-top: 4px;">
+                            ${formatDate(reservation.reservationDate)}
+                        </div>
+                    </td>
+                    <td>
+                        <div><strong>${reservation.customerName}</strong></div>
+                        <div style="color: var(--gray); font-size: 13px;">${reservation.customerPhone}</div>
+                        <div style="color: var(--gray); font-size: 13px;">${reservation.customerEmail}</div>
+                    </td>
+                    <td>
+                        <div>${getRoomTypeText(reservation.roomType)}</div>
+                        <div style="color: var(--gray); font-size: 13px;">Kamar ${reservation.roomNumber}</div>
+                    </td>
+                    <td>
+                        <div>${formatDate(reservation.checkIn)}</div>
+                        <div style="color: var(--gray); font-size: 13px;">${getDayName(reservation.checkIn)}</div>
+                    </td>
+                    <td>
+                        <div>${formatDate(reservation.checkOut)}</div>
+                        <div style="color: var(--gray); font-size: 13px;">${getDayName(reservation.checkOut)}</div>
+                    </td>
+                    <td>
+                        <strong>Rp ${reservation.totalPrice.toLocaleString()}</strong>
+                        <div style="color: var(--gray); font-size: 12px;">
+                            ${getPaymentStatusText(reservation.paymentStatus)}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status ${reservation.status}">${getReservationStatusText(reservation.status)}</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="viewReservationDetail('${reservation.id}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" onclick="editReservation('${reservation.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteReservation('${reservation.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Load opsi pelanggan
+        function loadCustomerOptions() {
+            const select = document.getElementById('customer-select');
+            select.innerHTML = '<option value="">Pilih Pelanggan</option>';
+            
+            customers.forEach(customer => {
+                const option = document.createElement('option');
+                option.value = customer.id;
+                option.textContent = `${customer.firstName} ${customer.lastName} - ${customer.phone}`;
+                select.appendChild(option);
+            });
+        }
+
+        // Update opsi kamar berdasarkan tipe
+        function updateRoomOptions() {
+            const roomType = document.getElementById('room-type').value;
+            const roomSelect = document.getElementById('room-select');
+            
+            roomSelect.innerHTML = '<option value="">Pilih Kamar</option>';
+            
+            if (roomType) {
+                const availableRooms = rooms.filter(room => 
+                    room.type === roomType && room.status === 'available'
+                );
+                
+                availableRooms.forEach(room => {
+                    const option = document.createElement('option');
+                    option.value = room.number;
+                    option.textContent = `Kamar ${room.number} - Rp ${room.price.toLocaleString()}/malam`;
+                    option.setAttribute('data-price', room.price);
+                    roomSelect.appendChild(option);
+                });
+                
+                if (availableRooms.length === 0) {
+                    const option = document.createElement('option');
+                    option.value = '';
+                    option.textContent = 'Tidak ada kamar tersedia';
+                    roomSelect.appendChild(option);
+                }
+            }
+            
+            calculatePrice();
+        }
+
+        // Buka modal tambah/edit reservasi
+        function openReservationModal() {
+            document.getElementById('reservation-modal-title').textContent = 'Reservasi Baru';
+            document.getElementById('reservation-form').reset();
+            document.getElementById('reservation-id').value = '';
+            document.getElementById('reservation-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('adults').value = 2;
+            document.getElementById('children').value = 0;
+            currentReservationId = null;
+            
+            updateRoomOptions();
+            document.getElementById('reservation-modal').style.display = 'flex';
+        }
+
+        // Tutup modal reservasi
+        function closeReservationModal() {
+            document.getElementById('reservation-modal').style.display = 'none';
+        }
+
+        // Buka modal detail reservasi
+        function viewReservationDetail(reservationId) {
+            const reservation = reservations.find(r => r.id === reservationId);
+            if (reservation) {
+                const content = document.getElementById('reservation-detail-content');
+                const nights = calculateNights(reservation.checkIn, reservation.checkOut);
+                
+                content.innerHTML = `
+                    <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 15px;">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;">${reservation.id}</h3>
+                        <span class="status ${reservation.status}">${getReservationStatusText(reservation.status)}</span>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <h4>Informasi Pelanggan</h4>
+                            <p><strong>Nama:</strong> ${reservation.customerName}</p>
+                            <p><strong>Email:</strong> ${reservation.customerEmail}</p>
+                            <p><strong>Telepon:</strong> ${reservation.customerPhone}</p>
+                        </div>
+                        <div>
+                            <h4>Informasi Kamar</h4>
+                            <p><strong>Tipe:</strong> ${getRoomTypeText(reservation.roomType)}</p>
+                            <p><strong>Kamar:</strong> ${reservation.roomNumber}</p>
+                            <p><strong>Dewasa/Anak:</strong> ${reservation.adults} / ${reservation.children}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <h4>Tanggal</h4>
+                            <p><strong>Check-in:</strong> ${formatDate(reservation.checkIn)} (${getDayName(reservation.checkIn)})</p>
+                            <p><strong>Check-out:</strong> ${formatDate(reservation.checkOut)} (${getDayName(reservation.checkOut)})</p>
+                            <p><strong>Malam:</strong> ${nights} malam</p>
+                        </div>
+                        <div>
+                            <h4>Status</h4>
+                            <p><strong>Reservasi:</strong> ${getReservationStatusText(reservation.status)}</p>
+                            <p><strong>Pembayaran:</strong> ${getPaymentStatusText(reservation.paymentStatus)}</p>
+                            <p><strong>Tanggal Reservasi:</strong> ${formatDate(reservation.reservationDate)}</p>
+                        </div>
+                    </div>
+                    
+                    ${reservation.specialRequests ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Permintaan Khusus</h4>
+                        <p>${reservation.specialRequests}</p>
+                    </div>
+                    ` : ''}
+                    
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <h4>Rincian Harga</h4>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span>Harga per malam:</span>
+                            <span>Rp ${reservation.roomPrice.toLocaleString()}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span>Jumlah malam:</span>
+                            <span>${nights}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span>Subtotal:</span>
+                            <span>Rp ${(reservation.roomPrice * nights).toLocaleString()}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span>Pajak (10%):</span>
+                            <span>Rp ${(reservation.roomPrice * nights * 0.1).toLocaleString()}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-weight: 600; border-top: 1px solid #ddd; padding-top: 8px;">
+                            <span>Total:</span>
+                            <span>Rp ${reservation.totalPrice.toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('detail-modal').style.display = 'flex';
+            }
+        }
+
+        // Tutup modal detail
+        function closeDetailModal() {
+            document.getElementById('detail-modal').style.display = 'none';
+        }
+
+        // Cetak reservasi
+        function printReservation() {
+            window.print();
+        }
+
+        // Simpan reservasi (tambah atau edit)
+        function saveReservation() {
+            const id = document.getElementById('reservation-id').value;
+            const customerId = document.getElementById('customer-select').value;
+            const roomType = document.getElementById('room-type').value;
+            const roomNumber = document.getElementById('room-select').value;
+            const checkIn = document.getElementById('check-in').value;
+            const checkOut = document.getElementById('check-out').value;
+            const adults = parseInt(document.getElementById('adults').value);
+            const children = parseInt(document.getElementById('children').value);
+            const specialRequests = document.getElementById('special-requests').value;
+            const paymentStatus = document.getElementById('payment-status').value;
+            const status = document.getElementById('reservation-status').value;
+            const reservationDate = document.getElementById('reservation-date').value;
+
+            // Validasi
+            if (!customerId || !roomType || !roomNumber || !checkIn || !checkOut || !adults) {
+                alert('Harap isi semua field yang wajib!');
+                return;
+            }
+
+            if (new Date(checkIn) >= new Date(checkOut)) {
+                alert('Tanggal check-out harus setelah tanggal check-in!');
+                return;
+            }
+
+            // Hitung harga
+            const room = rooms.find(r => r.number === roomNumber);
+            const nights = calculateNights(checkIn, checkOut);
+            const subtotal = room.price * nights;
+            const tax = subtotal * 0.1;
+            const totalPrice = subtotal + tax;
+
+            // Cari data pelanggan
+            const customer = customers.find(c => c.id === customerId);
+            const customerName = `${customer.firstName} ${customer.lastName}`;
+            const customerEmail = customer.email;
+            const customerPhone = customer.phone;
+
+            if (id) {
+                // Edit reservasi yang ada
+                const index = reservations.findIndex(r => r.id === id);
+                if (index !== -1) {
+                    reservations[index] = { 
+                        ...reservations[index],
+                        customerId,
+                        customerName,
+                        customerEmail,
+                        customerPhone,
+                        roomType,
+                        roomNumber,
+                        roomPrice: room.price,
+                        checkIn,
+                        checkOut,
+                        adults,
+                        children,
+                        specialRequests,
+                        paymentStatus,
+                        status,
+                        reservationDate,
+                        totalPrice
+                    };
+                }
+            } else {
+                // Tambah reservasi baru
+                const newId = 'RES' + String(reservations.length + 1).padStart(3, '0');
+                
+                reservations.unshift({ 
+                    id: newId,
+                    customerId,
+                    customerName,
+                    customerEmail,
+                    customerPhone,
+                    roomType,
+                    roomNumber,
+                    roomPrice: room.price,
+                    checkIn,
+                    checkOut,
+                    adults,
+                    children,
+                    specialRequests,
+                    paymentStatus,
+                    status,
+                    reservationDate,
+                    totalPrice
+                });
+
+                // Update status kamar
+                const roomIndex = rooms.findIndex(r => r.number === roomNumber);
+                if (roomIndex !== -1) {
+                    rooms[roomIndex].status = 'occupied';
+                }
+            }
+
+            // Perbarui UI
+            filterReservations();
+            updateStats();
+            loadCalendar();
+            closeReservationModal();
+            
+            alert('Reservasi berhasil disimpan!');
+        }
+
+        // Edit reservasi
+        function editReservation(reservationId) {
+            const reservation = reservations.find(r => r.id === reservationId);
+            if (reservation) {
+                document.getElementById('reservation-modal-title').textContent = 'Edit Reservasi';
+                document.getElementById('reservation-id').value = reservation.id;
+                document.getElementById('customer-select').value = reservation.customerId;
+                document.getElementById('room-type').value = reservation.roomType;
+                
+                updateRoomOptions();
+                setTimeout(() => {
+                    document.getElementById('room-select').value = reservation.roomNumber;
+                }, 100);
+                
+                document.getElementById('check-in').value = reservation.checkIn;
+                document.getElementById('check-out').value = reservation.checkOut;
+                document.getElementById('adults').value = reservation.adults;
+                document.getElementById('children').value = reservation.children;
+                document.getElementById('special-requests').value = reservation.specialRequests || '';
+                document.getElementById('payment-status').value = reservation.paymentStatus;
+                document.getElementById('reservation-status').value = reservation.status;
+                document.getElementById('reservation-date').value = reservation.reservationDate;
+                
+                calculatePrice();
+                
+                currentReservationId = reservationId;
+                document.getElementById('reservation-modal').style.display = 'flex';
+            }
+        }
+
+        // Hapus reservasi (buka modal konfirmasi)
+        function deleteReservation(reservationId) {
+            const reservation = reservations.find(r => r.id === reservationId);
+            if (reservation) {
+                document.getElementById('delete-reservation-id').textContent = reservation.id;
+                currentReservationId = reservationId;
+                document.getElementById('delete-modal').style.display = 'flex';
+            }
+        }
+
+        // Konfirmasi hapus reservasi
+        function confirmDeleteReservation() {
+            if (currentReservationId) {
+                // Kembalikan status kamar ke available
+                const reservation = reservations.find(r => r.id === currentReservationId);
+                if (reservation) {
+                    const roomIndex = rooms.findIndex(r => r.number === reservation.roomNumber);
+                    if (roomIndex !== -1) {
+                        rooms[roomIndex].status = 'available';
+                    }
+                }
+                
+                reservations = reservations.filter(r => r.id !== currentReservationId);
+                filterReservations();
+                updateStats();
+                loadCalendar();
+                closeDeleteModal();
+                alert('Reservasi berhasil dihapus!');
+            }
+        }
+
+        // Tutup modal hapus
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').style.display = 'none';
+            currentReservationId = null;
+        }
+
+        // Filter reservasi
+        function filterReservations() {
+            const statusFilter = document.getElementById('filter-status').value;
+            const dateFilter = document.getElementById('filter-date').value;
+            const roomFilter = document.getElementById('filter-room').value;
+            
+            filteredReservations = reservations.filter(reservation => {
+                const statusMatch = !statusFilter || reservation.status === statusFilter;
+                const dateMatch = !dateFilter || reservation.checkIn === dateFilter;
+                const roomMatch = !roomFilter || reservation.roomType === roomFilter;
+                
+                return statusMatch && dateMatch && roomMatch;
+            });
+            
+            loadReservationsData();
+        }
+
+        // Reset filter
+        function resetFilter() {
+            document.getElementById('filter-status').value = '';
+            document.getElementById('filter-date').value = '';
+            document.getElementById('filter-room').value = '';
+            filteredReservations = [...reservations];
+            loadReservationsData();
+        }
+
+        // Cari reservasi
+        function searchReservations() {
+            const searchTerm = document.getElementById('search-reservation').value.toLowerCase();
+            
+            if (!searchTerm) {
+                filteredReservations = [...reservations];
+            } else {
+                filteredReservations = reservations.filter(reservation => 
+                    reservation.id.toLowerCase().includes(searchTerm) ||
+                    reservation.customerName.toLowerCase().includes(searchTerm) ||
+                    reservation.customerEmail.toLowerCase().includes(searchTerm) ||
+                    reservation.customerPhone.toLowerCase().includes(searchTerm) ||
+                    reservation.roomNumber.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            loadReservationsData();
+        }
+
+        // Hitung harga
+        function calculatePrice() {
+            const checkIn = document.getElementById('check-in').value;
+            const checkOut = document.getElementById('check-out').value;
+            const roomSelect = document.getElementById('room-select');
+            const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+            
+            if (checkIn && checkOut && selectedOption && selectedOption.value) {
+                const pricePerNight = parseInt(selectedOption.getAttribute('data-price'));
+                const nights = calculateNights(checkIn, checkOut);
+                const subtotal = pricePerNight * nights;
+                const tax = subtotal * 0.1;
+                const total = subtotal + tax;
+                
+                document.getElementById('price-per-night').textContent = `Rp ${pricePerNight.toLocaleString()}`;
+                document.getElementById('nights-count').textContent = nights;
+                document.getElementById('subtotal-price').textContent = `Rp ${subtotal.toLocaleString()}`;
+                document.getElementById('tax-amount').textContent = `Rp ${tax.toLocaleString()}`;
+                document.getElementById('total-price').textContent = `Rp ${total.toLocaleString()}`;
+            } else {
+                document.getElementById('price-per-night').textContent = 'Rp 0';
+                document.getElementById('nights-count').textContent = '0';
+                document.getElementById('subtotal-price').textContent = 'Rp 0';
+                document.getElementById('tax-amount').textContent = 'Rp 0';
+                document.getElementById('total-price').textContent = 'Rp 0';
+            }
+        }
+
+        // Update statistik
+        function updateStats() {
+            const totalReservations = reservations.length;
+            const confirmedReservations = reservations.filter(r => r.status === 'confirmed').length;
+            const pendingReservations = reservations.filter(r => r.status === 'pending').length;
+            const cancelledReservations = reservations.filter(r => r.status === 'cancelled').length;
+            
+            document.getElementById('total-reservations').textContent = totalReservations;
+            document.getElementById('confirmed-reservations').textContent = confirmedReservations;
+            document.getElementById('pending-reservations').textContent = pendingReservations;
+            document.getElementById('cancelled-reservations').textContent = cancelledReservations;
+        }
+
+        // Ganti tampilan (table/calendar)
+        function switchView(view) {
+            // Update tombol aktif
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.view-btn[data-view="${view}"]`).classList.add('active');
+            
+            // Tampilkan view yang dipilih
+            document.getElementById('table-view').style.display = view === 'table' ? 'block' : 'none';
+            document.getElementById('calendar-view').style.display = view === 'calendar' ? 'block' : 'none';
+        }
+
+        // Load kalender
+        function loadCalendar() {
+            const calendarGrid = document.getElementById('calendar-grid');
+            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            document.getElementById('current-month').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Kosongkan kalender
+            calendarGrid.innerHTML = '';
+            
+            // Tambah header hari
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            days.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day header';
+                dayElement.textContent = day;
+                calendarGrid.appendChild(dayElement);
+            });
+            
+            // Dapatkan hari pertama bulan ini
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            
+            // Dapatkan jumlah hari dalam bulan ini
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            // Tambah hari kosong untuk minggu pertama
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Tambah hari dalam bulan
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                const dateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                
+                dayElement.innerHTML = `<div class="day-number">${day}</div>`;
+                
+                // Tambah reservasi untuk hari ini
+                const dayReservations = reservations.filter(r => {
+                    const checkIn = new Date(r.checkIn);
+                    const checkOut = new Date(r.checkOut);
+                    const currentDate = new Date(dateString);
+                    return currentDate >= checkIn && currentDate < checkOut;
+                });
+                
+                dayReservations.forEach(reservation => {
+                    const reservationElement = document.createElement('div');
+                    reservationElement.className = `reservation-item ${reservation.status}`;
+                    reservationElement.textContent = `${reservation.id} - ${reservation.customerName}`;
+                    reservationElement.title = `${reservation.id} - ${reservation.customerName} (${getReservationStatusText(reservation.status)})`;
+                    reservationElement.addEventListener('click', () => viewReservationDetail(reservation.id));
+                    dayElement.appendChild(reservationElement);
+                });
+                
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+
+        // Bulan sebelumnya
+        function previousMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            loadCalendar();
+        }
+
+        // Bulan berikutnya
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            loadCalendar();
+        }
+
+        // Helper functions
+        function calculateNights(checkIn, checkOut) {
+            const start = new Date(checkIn);
+            const end = new Date(checkOut);
+            const diffTime = Math.abs(end - start);
+            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        }
+
+        function getRoomTypeText(type) {
+            const typeMap = {
+                'standard': 'Standard Room',
+                'deluxe': 'Deluxe Room',
+                'suite': 'Suite Room'
+            };
+            return typeMap[type] || type;
+        }
+
+        function getReservationStatusText(status) {
+            const statusMap = {
+                'pending': 'Menunggu',
+                'confirmed': 'Dikonfirmasi',
+                'checked-in': 'Check-in',
+                'checked-out': 'Check-out',
+                'cancelled': 'Dibatalkan'
+            };
+            return statusMap[status] || status;
+        }
+
+        function getPaymentStatusText(status) {
+            const statusMap = {
+                'pending': 'Menunggu Pembayaran',
+                'paid': 'Lunas',
+                'partial': 'DP'
+            };
+            return statusMap[status] || status;
+        }
+
+        function formatDate(dateString) {
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        function getDayName(dateString) {
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const date = new Date(dateString);
+            return days[date.getDay()];
+        }
+    </script>
+</body>
+</html>

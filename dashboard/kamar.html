@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Kamar - Hotel Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d62d9;
+            --secondary: #6c5ce7;
+            --success: #38a169;
+            --warning: #dd6b20;
+            --danger: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --gray: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2f855a;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #c05621;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        .stat-icon.primary {
+            background: rgba(26, 115, 232, 0.1);
+            color: var(--primary);
+        }
+
+        .stat-icon.success {
+            background: rgba(56, 161, 105, 0.1);
+            color: var(--success);
+        }
+
+        .stat-icon.warning {
+            background: rgba(221, 107, 32, 0.1);
+            color: var(--warning);
+        }
+
+        .stat-icon.danger {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-info h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Table Styles */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status.available {
+            background: rgba(56, 161, 105, 0.1);
+            color: var(--success);
+        }
+
+        .status.occupied {
+            background: rgba(221, 107, 32, 0.1);
+            color: var(--warning);
+        }
+
+        .status.maintenance {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Room Cards View */
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .view-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .room-image {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .room-info {
+            padding: 20px;
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .room-title h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .room-price {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .room-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .room-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .room-facilities {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .room-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <h1>Hotel<span>Booking</span></h1>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">AS</div>
+                <span>Ahmad Sopian</span>
+            </div>
+        </header>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2><i class="fas fa-bed"></i> Manajemen Kamar</h2>
+            <button class="btn btn-primary" id="add-room-btn">
+                <i class="fas fa-plus"></i> Tambah Kamar Baru
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon primary">
+                    <i class="fas fa-bed"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="total-rooms">0</h3>
+                    <p>Total Kamar</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="available-rooms">0</h3>
+                    <p>Kamar Tersedia</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="occupied-rooms">0</h3>
+                    <p>Kamar Terisi</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon danger">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="maintenance-rooms">0</h3>
+                    <p>Dalam Perbaikan</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="filter-type">Tipe Kamar</label>
+                    <select id="filter-type">
+                        <option value="">Semua Tipe</option>
+                        <option value="standard">Standard</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="suite">Suite</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-status">Status</label>
+                    <select id="filter-status">
+                        <option value="">Semua Status</option>
+                        <option value="available">Tersedia</option>
+                        <option value="occupied">Terisi</option>
+                        <option value="maintenance">Perbaikan</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="btn btn-outline" id="reset-filter">
+                        <i class="fas fa-redo"></i> Reset Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Toggle -->
+        <div class="view-toggle">
+            <button class="view-btn active" data-view="table">
+                <i class="fas fa-table"></i> Tabel
+            </button>
+            <button class="view-btn" data-view="grid">
+                <i class="fas fa-th-large"></i> Grid
+            </button>
+        </div>
+
+        <!-- Table View -->
+        <div id="table-view" class="view-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Daftar Kamar</h3>
+                    <div>
+                        <input type="text" id="search-room" placeholder="Cari kamar..." style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 5px; width: 250px;">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="rooms-table">
+                            <thead>
+                                <tr>
+                                    <th>No. Kamar</th>
+                                    <th>Tipe</th>
+                                    <th>Harga/Malam</th>
+                                    <th>Kapasitas</th>
+                                    <th>Fasilitas</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rooms-table-body">
+                                <!-- Data kamar akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid View -->
+        <div id="grid-view" class="view-content" style="display: none;">
+            <div class="rooms-grid" id="rooms-grid">
+                <!-- Kartu kamar akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Kamar -->
+    <div id="room-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="room-modal-title">Tambah Kamar Baru</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="room-form">
+                    <input type="hidden" id="room-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="room-number">Nomor Kamar *</label>
+                            <input type="text" id="room-number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="room-type">Tipe Kamar *</label>
+                            <select id="room-type" required>
+                                <option value="">Pilih Tipe Kamar</option>
+                                <option value="standard">Standard</option>
+                                <option value="deluxe">Deluxe</option>
+                                <option value="suite">Suite</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="room-price">Harga per Malam (Rp) *</label>
+                            <input type="number" id="room-price" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="room-capacity">Kapasitas (orang) *</label>
+                            <input type="number" id="room-capacity" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-facilities">Fasilitas</label>
+                        <textarea id="room-facilities" rows="3" placeholder="AC, TV, Kamar Mandi, WiFi, dll."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-status">Status *</label>
+                        <select id="room-status" required>
+                            <option value="available">Tersedia</option>
+                            <option value="occupied">Terisi</option>
+                            <option value="maintenance">Dalam Perbaikan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-description">Deskripsi</label>
+                        <textarea id="room-description" rows="3" placeholder="Deskripsi tambahan tentang kamar..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-room">Batal</button>
+                <button class="btn btn-primary" id="save-room">Simpan Kamar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus kamar <strong id="delete-room-name"></strong>?</p>
+                <p class="text-danger">Tindakan ini tidak dapat dibatalkan!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-delete">Batal</button>
+                <button class="btn btn-danger" id="confirm-delete">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data contoh kamar
+        let rooms = [
+            { 
+                id: 'R101', 
+                number: '101', 
+                type: 'standard', 
+                price: 300000, 
+                capacity: 2, 
+                facilities: 'AC, TV, Kamar Mandi, WiFi', 
+                status: 'available',
+                description: 'Kamar standar dengan fasilitas lengkap untuk kenyamanan menginap.'
+            },
+            { 
+                id: 'R102', 
+                number: '102', 
+                type: 'standard', 
+                price: 300000, 
+                capacity: 2, 
+                facilities: 'AC, TV, Kamar Mandi, WiFi', 
+                status: 'occupied',
+                description: 'Kamar standar dengan fasilitas lengkap untuk kenyamanan menginap.'
+            },
+            { 
+                id: 'R201', 
+                number: '201', 
+                type: 'deluxe', 
+                price: 500000, 
+                capacity: 2, 
+                facilities: 'AC, TV, Kamar Mandi, WiFi, Balkon', 
+                status: 'available',
+                description: 'Kamar deluxe dengan balkon dan view yang menakjubkan.'
+            },
+            { 
+                id: 'R202', 
+                number: '202', 
+                type: 'deluxe', 
+                price: 500000, 
+                capacity: 2, 
+                facilities: 'AC, TV, Kamar Mandi, WiFi, Balkon', 
+                status: 'available',
+                description: 'Kamar deluxe dengan balkon dan view yang menakjubkan.'
+            },
+            { 
+                id: 'R301', 
+                number: '301', 
+                type: 'suite', 
+                price: 800000, 
+                capacity: 4, 
+                facilities: 'AC, TV, Kamar Mandi, WiFi, Balkon, Ruang Tamu', 
+                status: 'maintenance',
+                description: 'Suite room mewah dengan ruang tamu terpisah dan fasilitas premium.'
+            }
+        ];
+
+        // Variabel global
+        let currentRoomId = null;
+        let filteredRooms = [...rooms];
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRoomsData();
+            setupEventListeners();
+            updateStats();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Tombol tambah kamar
+            document.getElementById('add-room-btn').addEventListener('click', openRoomModal);
+            
+            // Modal controls
+            document.getElementById('cancel-room').addEventListener('click', closeRoomModal);
+            document.getElementById('save-room').addEventListener('click', saveRoom);
+            
+            // Modal hapus
+            document.getElementById('cancel-delete').addEventListener('click', closeDeleteModal);
+            document.getElementById('confirm-delete').addEventListener('click', confirmDeleteRoom);
+            
+            // Close modal dengan tombol X
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    closeRoomModal();
+                    closeDeleteModal();
+                });
+            });
+            
+            // Close modal dengan klik di luar
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeRoomModal();
+                        closeDeleteModal();
+                    }
+                });
+            });
+            
+            // Filter
+            document.getElementById('filter-type').addEventListener('change', filterRooms);
+            document.getElementById('filter-status').addEventListener('change', filterRooms);
+            document.getElementById('reset-filter').addEventListener('click', resetFilter);
+            
+            // Pencarian
+            document.getElementById('search-room').addEventListener('input', searchRooms);
+            
+            // Toggle view
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const view = this.getAttribute('data-view');
+                    switchView(view);
+                });
+            });
+        }
+
+        // Load data kamar ke tabel dan grid
+        function loadRoomsData() {
+            loadRoomsTable();
+            loadRoomsGrid();
+        }
+
+        // Load data ke tabel
+        function loadRoomsTable() {
+            const tbody = document.getElementById('rooms-table-body');
+            tbody.innerHTML = '';
+            
+            if (filteredRooms.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px; color: var(--gray);">
+                            <i class="fas fa-bed" style="font-size: 40px; margin-bottom: 10px; display: block;"></i>
+                            <p>Tidak ada kamar yang ditemukan</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            filteredRooms.forEach(room => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${room.number}</strong></td>
+                    <td>${getRoomTypeText(room.type)}</td>
+                    <td>Rp ${room.price.toLocaleString()}</td>
+                    <td>${room.capacity} orang</td>
+                    <td>${room.facilities}</td>
+                    <td><span class="status ${room.status}">${getRoomStatusText(room.status)}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="editRoom('${room.id}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteRoom('${room.id}')">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Load data ke grid
+        function loadRoomsGrid() {
+            const grid = document.getElementById('rooms-grid');
+            grid.innerHTML = '';
+            
+            if (filteredRooms.length === 0) {
+                grid.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--gray); grid-column: 1 / -1;">
+                        <i class="fas fa-bed" style="font-size: 50px; margin-bottom: 15px; display: block;"></i>
+                        <h3>Tidak ada kamar yang ditemukan</h3>
+                        <p>Silakan sesuaikan filter pencarian Anda</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredRooms.forEach(room => {
+                const card = document.createElement('div');
+                card.className = 'room-card';
+                card.innerHTML = `
+                    <div class="room-image">
+                        ${getRoomTypeText(room.type)}
+                    </div>
+                    <div class="room-info">
+                        <div class="room-header">
+                            <div class="room-title">
+                                <h4>Kamar ${room.number}</h4>
+                                <span class="status ${room.status}">${getRoomStatusText(room.status)}</span>
+                            </div>
+                            <div class="room-price">Rp ${room.price.toLocaleString()}</div>
+                        </div>
+                        <div class="room-meta">
+                            <span><i class="fas fa-user-friends"></i> ${room.capacity} orang</span>
+                            <span><i class="fas fa-expand-arrows-alt"></i> ${getRoomSize(room.type)}</span>
+                        </div>
+                        <div class="room-facilities">
+                            <p><strong>Fasilitas:</strong> ${room.facilities}</p>
+                        </div>
+                        <div class="room-actions">
+                            <button class="btn btn-primary btn-sm" onclick="editRoom('${room.id}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteRoom('${room.id}')">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Buka modal tambah/edit kamar
+        function openRoomModal() {
+            document.getElementById('room-modal-title').textContent = 'Tambah Kamar Baru';
+            document.getElementById('room-form').reset();
+            document.getElementById('room-id').value = '';
+            currentRoomId = null;
+            document.getElementById('room-modal').style.display = 'flex';
+        }
+
+        // Tutup modal kamar
+        function closeRoomModal() {
+            document.getElementById('room-modal').style.display = 'none';
+        }
+
+        // Simpan kamar (tambah atau edit)
+        function saveRoom() {
+            const id = document.getElementById('room-id').value;
+            const number = document.getElementById('room-number').value;
+            const type = document.getElementById('room-type').value;
+            const price = parseInt(document.getElementById('room-price').value);
+            const capacity = parseInt(document.getElementById('room-capacity').value);
+            const facilities = document.getElementById('room-facilities').value;
+            const status = document.getElementById('room-status').value;
+            const description = document.getElementById('room-description').value;
+
+            // Validasi
+            if (!number || !type || !price || !capacity || !status) {
+                alert('Harap isi semua field yang wajib!');
+                return;
+            }
+
+            if (id) {
+                // Edit kamar yang ada
+                const index = rooms.findIndex(r => r.id === id);
+                if (index !== -1) {
+                    rooms[index] = { 
+                        id, 
+                        number, 
+                        type, 
+                        price, 
+                        capacity, 
+                        facilities, 
+                        status,
+                        description
+                    };
+                }
+            } else {
+                // Tambah kamar baru
+                const newId = 'R' + number;
+                // Cek apakah nomor kamar sudah ada
+                if (rooms.find(r => r.number === number)) {
+                    alert('Nomor kamar sudah ada! Silakan gunakan nomor lain.');
+                    return;
+                }
+                
+                rooms.unshift({ 
+                    id: newId, 
+                    number, 
+                    type, 
+                    price, 
+                    capacity, 
+                    facilities, 
+                    status,
+                    description
+                });
+            }
+
+            // Perbarui UI
+            filterRooms();
+            updateStats();
+            closeRoomModal();
+            
+            alert('Kamar berhasil disimpan!');
+        }
+
+        // Edit kamar
+        function editRoom(roomId) {
+            const room = rooms.find(r => r.id === roomId);
+            if (room) {
+                document.getElementById('room-modal-title').textContent = 'Edit Kamar';
+                document.getElementById('room-id').value = room.id;
+                document.getElementById('room-number').value = room.number;
+                document.getElementById('room-type').value = room.type;
+                document.getElementById('room-price').value = room.price;
+                document.getElementById('room-capacity').value = room.capacity;
+                document.getElementById('room-facilities').value = room.facilities;
+                document.getElementById('room-status').value = room.status;
+                document.getElementById('room-description').value = room.description || '';
+                
+                currentRoomId = roomId;
+                document.getElementById('room-modal').style.display = 'flex';
+            }
+        }
+
+        // Hapus kamar (buka modal konfirmasi)
+        function deleteRoom(roomId) {
+            const room = rooms.find(r => r.id === roomId);
+            if (room) {
+                document.getElementById('delete-room-name').textContent = `Kamar ${room.number}`;
+                currentRoomId = roomId;
+                document.getElementById('delete-modal').style.display = 'flex';
+            }
+        }
+
+        // Konfirmasi hapus kamar
+        function confirmDeleteRoom() {
+            if (currentRoomId) {
+                rooms = rooms.filter(r => r.id !== currentRoomId);
+                filterRooms();
+                updateStats();
+                closeDeleteModal();
+                alert('Kamar berhasil dihapus!');
+            }
+        }
+
+        // Tutup modal hapus
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').style.display = 'none';
+            currentRoomId = null;
+        }
+
+        // Filter kamar
+        function filterRooms() {
+            const typeFilter = document.getElementById('filter-type').value;
+            const statusFilter = document.getElementById('filter-status').value;
+            
+            filteredRooms = rooms.filter(room => {
+                const typeMatch = !typeFilter || room.type === typeFilter;
+                const statusMatch = !statusFilter || room.status === statusFilter;
+                return typeMatch && statusMatch;
+            });
+            
+            loadRoomsData();
+        }
+
+        // Reset filter
+        function resetFilter() {
+            document.getElementById('filter-type').value = '';
+            document.getElementById('filter-status').value = '';
+            filteredRooms = [...rooms];
+            loadRoomsData();
+        }
+
+        // Cari kamar
+        function searchRooms() {
+            const searchTerm = document.getElementById('search-room').value.toLowerCase();
+            
+            if (!searchTerm) {
+                filteredRooms = [...rooms];
+            } else {
+                filteredRooms = rooms.filter(room => 
+                    room.number.toLowerCase().includes(searchTerm) ||
+                    room.type.toLowerCase().includes(searchTerm) ||
+                    room.facilities.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            loadRoomsData();
+        }
+
+        // Update statistik
+        function updateStats() {
+            const totalRooms = rooms.length;
+            const availableRooms = rooms.filter(r => r.status === 'available').length;
+            const occupiedRooms = rooms.filter(r => r.status === 'occupied').length;
+            const maintenanceRooms = rooms.filter(r => r.status === 'maintenance').length;
+            
+            document.getElementById('total-rooms').textContent = totalRooms;
+            document.getElementById('available-rooms').textContent = availableRooms;
+            document.getElementById('occupied-rooms').textContent = occupiedRooms;
+            document.getElementById('maintenance-rooms').textContent = maintenanceRooms;
+        }
+
+        // Ganti tampilan (table/grid)
+        function switchView(view) {
+            // Update tombol aktif
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.view-btn[data-view="${view}"]`).classList.add('active');
+            
+            // Tampilkan view yang dipilih
+            document.getElementById('table-view').style.display = view === 'table' ? 'block' : 'none';
+            document.getElementById('grid-view').style.display = view === 'grid' ? 'block' : 'none';
+        }
+
+        // Helper functions
+        function getRoomTypeText(type) {
+            const typeMap = {
+                'standard': 'Standard Room',
+                'deluxe': 'Deluxe Room',
+                'suite': 'Suite Room'
+            };
+            return typeMap[type] || type;
+        }
+
+        function getRoomStatusText(status) {
+            const statusMap = {
+                'available': 'Tersedia',
+                'occupied': 'Terisi',
+                'maintenance': 'Perbaikan'
+            };
+            return statusMap[status] || status;
+        }
+
+        function getRoomSize(type) {
+            const sizeMap = {
+                'standard': '24m²',
+                'deluxe': '32m²',
+                'suite': '48m²'
+            };
+            return sizeMap[type] || '20m²';
+        }
+    </script>
+</body>
+</html>

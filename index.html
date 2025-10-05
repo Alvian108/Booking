@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Luxury Villa Booking | Temukan Villa Untuk Liburan Anda</title>
+    <meta name="description" content="Booking villa mewah dengan pemandangan terbaik dan fasilitas lengkap. Harga terbaik di berbagai lokasi wisata.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Navbar Start-->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="/">
+          <img src="assets/img/" alt="Luxury Villa" height="40">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#villas">Villa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#packages">Paket Wisata</a></li>
+            <li class="nav-item"><a class="nav-link" href="#promotions">Promo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#testimonials">Testimoni</a></li>
+          </ul>
+          <div class="d-flex">
+            <a href="dashboard/dashboard.html" class="btn btn-outline-primary me-2">Masuk</a>
+            <a href="assets/daftar/daftar.html" class="btn btn-primary">Daftar</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Hero Section Start -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h1 class="display-4 fw-bold mb-4">Temukan Villa Mewah untuk Liburan Sempurna</h1>
+            <p class="lead mb-4">Dari villa klasik elegan hingga modern minimalis, semua bisa Anda temukan di sini dengan fasilitas terbaik.</p>
+            
+            <div class="search-box bg-white p-4 rounded-3 shadow">
+              <form id="searchForm" class="search-form">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="searchLocation" class="form-label">Lokasi</label>
+                    <select class="form-select" id="searchLocation" required>
+                      <option value="" selected disabled>Pilih Lokasi</option>
+                      <option>Bali</option>
+                      <option>Lombok</option>
+                      <option>Yogyakarta</option>
+                      <option>Labuan Bajo</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="searchCheckIn" class="form-label">Check In</label>
+                    <input type="date" class="form-control" id="searchCheckIn" required>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="searchCheckOut" class="form-label">Check Out</label>
+                    <input type="date" class="form-control" id="searchCheckOut" required>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                      <span class="btn-text"><i class="fas fa-search me-2"></i>Cari Villa</span>
+                      <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-6 d-none d-lg-block">
+            <div class="hero-image-container">
+              <img src="assets/img/villa-1.png" alt="Villa Mewah" class="img-fluid rounded-3 shadow hero-image">
+              <div class="hero-badge">
+                <span class="badge bg-primary"><i class="fas fa-tag me-1"></i> Diskon 20%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Hero Section End -->
+
+    <!-- Features Section Start -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div class="text-center p-3 feature-card">
+              <div class="icon-box bg-primary text-white rounded-circle mx-auto mb-3">
+                <i class="fas fa-medal fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Kualitas Terbaik</h5>
+              <p class="mb-0">Villa dengan standar tinggi dan fasilitas lengkap</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="text-center p-3 feature-card">
+              <div class="icon-box bg-primary text-white rounded-circle mx-auto mb-3">
+                <i class="fas fa-tag fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Harga Terbaik</h5>
+              <p class="mb-0">Garansi harga terbaik dengan diskon khusus</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="text-center p-3 feature-card">
+              <div class="icon-box bg-primary text-white rounded-circle mx-auto mb-3">
+                <i class="fas fa-headset fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">24/7 Support</h5>
+              <p class="mb-0">Tim kami siap membantu kapan saja</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="text-center p-3 feature-card">
+              <div class="icon-box bg-primary text-white rounded-circle mx-auto mb-3">
+                <i class="fas fa-shield-alt fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Pembayaran Aman</h5>
+              <p class="mb-0">Sistem pembayaran terjamin keamanannya</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Features Section End -->
+
+    <!-- Popular Villas Section Start -->
+    <section class="py-5" id="villas">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+          <div>
+            <h2 class="fw-bold">Villa Populer</h2>
+            <p class="text-muted">Temukan villa favorit para traveler</p>
+          </div>
+          <a href="#" class="btn btn-outline-primary">Lihat Semua</a>
+        </div>
+        
+        <div class="row g-4">
+          <!-- Villa items will be loaded dynamically -->
+        </div>
+        
+        <div class="text-center mt-5">
+          <button id="loadMore" class="btn btn-primary">Muat Lebih Banyak</button>
+        </div>
+      </div>
+    </section>
+    <!-- Popular Villas Section End -->
+
+    <!-- Promotion Section Start -->
+    <section class="py-5 bg-primary text-white" id="promotions">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h2 class="fw-bold mb-4">Promo Spesial Bulan Ini!</h2>
+            <p class="mb-4">Dapatkan diskon hingga 30% untuk pemesanan villa minimal 3 malam di semua lokasi.</p>
+            <div class="countdown-timer mb-4">
+              <h5 class="mb-3">Berakhir dalam:</h5>
+              <div class="d-flex justify-content-start">
+                <div class="countdown-item me-3">
+                  <span class="countdown-number" id="days">00</span>
+                  <span class="countdown-label">Hari</span>
+                </div>
+                <div class="countdown-item me-3">
+                  <span class="countdown-number" id="hours">00</span>
+                  <span class="countdown-label">Jam</span>
+                </div>
+                <div class="countdown-item me-3">
+                  <span class="countdown-number" id="minutes">00</span>
+                  <span class="countdown-label">Menit</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-number" id="seconds">00</span>
+                  <span class="countdown-label">Detik</span>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="btn btn-light btn-lg">Klaim Promo Sekarang</a>
+          </div>
+          <div class="col-lg-6 d-none d-lg-block">
+            <img src="assets/img/promo-image.png" alt="Promo Villa" class="img-fluid rounded-3 shadow">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Promotion Section End -->
+
+    <!-- Testimonial Section Start -->
+    <section class="py-5 bg-light" id="testimonials">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Apa Kata Mereka?</h2>
+          <p class="text-muted">Testimonial dari pelanggan yang sudah merasakan pengalaman menginap</p>
+        </div>
+        
+        <div class="testimonial-slider">
+          <div class="testimonial-track">
+            <!-- Testimonials will be loaded dynamically -->
+          </div>
+        </div>
+        
+        <div class="testimonial-nav text-center mt-4">
+          <button class="btn btn-sm btn-outline-primary testimonial-prev me-2">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-primary testimonial-next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Testimonial Section End -->
+
+    <!-- CTA Section Start -->
+    <section class="py-5 bg-dark text-white">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h3 class="fw-bold mb-3">Siap untuk Pengalaman Menginap Tak Terlupakan?</h3>
+            <p class="mb-lg-0">Daftar sekarang dan dapatkan voucher Rp500.000 untuk pemesanan pertama Anda</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="#" class="btn btn-light btn-lg px-4">Daftar Sekarang</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CTA Section End -->
+
+    <!-- Footer Start -->
+    <footer class="bg-secondary text-white py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <img src="assets/img/logo-white.svg" alt="Luxury Villa" height="40" class="mb-3">
+            <p>Platform booking villa mewah dengan berbagai pilihan lokasi dan fasilitas terbaik untuk liburan impian Anda.</p>
+            <div class="social-icons mt-3">
+              <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          
+          <div class="col-lg-2 col-md-4">
+            <h5 class="fw-bold mb-3">Tautan Cepat</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Beranda</a></li>
+              <li class="mb-2"><a href="#villas" class="text-white text-decoration-none">Villa</a></li>
+              <li class="mb-2"><a href="#packages" class="text-white text-decoration-none">Paket Wisata</a></li>
+              <li class="mb-2"><a href="#promotions" class="text-white text-decoration-none">Promo</a></li>
+              <li class="mb-2"><a href="#testimonials" class="text-white text-decoration-none">Testimoni</a></li>
+            </ul>
+          </div>
+          
+          <div class="col-lg-2 col-md-4">
+            <h5 class="fw-bold mb-3">Dukungan</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Kebijakan Privasi</a></li>
+              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Syarat & Ketentuan</a></li>
+              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Bantuan</a></li>
+            </ul>
+          </div>
+          
+          <div class="col-lg-4 col-md-4">
+            <h5 class="fw-bold mb-3">Kontak Kami</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Jl. Villa Indah No. 123, Bali</li>
+              <li class="mb-2"><i class="fas fa-phone me-2"></i> +62 812 3456 7890</li>
+              <li class="mb-2"><i class="fas fa-envelope me-2"></i> info@luxuryvilla.com</li>
+              <li class="mb-2"><i class="fas fa-clock me-2"></i> Buka 24/7</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4">
+        <div class="row">
+          <div class="col-md-6">
+            <p class="mb-md-0">&copy; 2023 Luxury Villa. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="mb-0">Made with <i class="fas fa-heart text-danger"></i> in Bali</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="bookingModalLabel">Booking Villa</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="bookingForm">
+              <div class="mb-3">
+                <label for="villaName" class="form-label">Villa</label>
+                <input type="text" class="form-control" id="villaName" readonly>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="checkIn" class="form-label">Check In</label>
+                  <input type="date" class="form-control" id="checkIn" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="checkOut" class="form-label">Check Out</label>
+                  <input type="date" class="form-control" id="checkOut" required>
+                </div>
+              </div>
+              <div class="mb-3 mt-3">
+                <label for="guests" class="form-label">Jumlah Tamu</label>
+                <select class="form-select" id="guests" required>
+                  <option value="" selected disabled>Pilih jumlah tamu</option>
+                  <option value="1-2">1-2 Orang</option>
+                  <option value="3-4">3-4 Orang</option>
+                  <option value="5-6">5-6 Orang</option>
+                  <option value="7+">7+ Orang</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="specialRequest" class="form-label">Permintaan Khusus</label>
+                <textarea class="form-control" id="specialRequest" rows="3"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">
+                <span class="btn-text">Proses Booking</span>
+                <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+      <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Notifikasi</strong>
+          <small class="text-muted">Baru saja</small>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

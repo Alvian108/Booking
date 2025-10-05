@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lupa Kata Sandi - Hotel Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a73e8, #6c5ce7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .forgot-container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #1a73e8;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        .logo span {
+            color: #1a73e8;
+        }
+
+        .forgot-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .forgot-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .forgot-header p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-with-icon input:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #0d62d9;
+        }
+
+        .back-to-login {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .back-to-login a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .back-to-login a i {
+            margin-right: 8px;
+        }
+
+        .back-to-login a:hover {
+            text-decoration: underline;
+        }
+
+        .steps {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .steps h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .steps h3 i {
+            margin-right: 10px;
+            color: #1a73e8;
+        }
+
+        .steps ol {
+            padding-left: 20px;
+            color: #555;
+        }
+
+        .steps li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #e7f7ef;
+            color: #0d6832;
+            border: 1px solid #a3e9c4;
+        }
+
+        .message.error {
+            background: #fde8e8;
+            color: #c53030;
+            border: 1px solid #feb2b2;
+        }
+
+        .message i {
+            margin-right: 8px;
+        }
+
+        @media (max-width: 576px) {
+            .forgot-container {
+                padding: 30px 20px;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+            
+            .forgot-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="forgot-container">
+        <div class="logo">
+            <i class="fas fa-hotel"></i>
+            <h1>Hotel<span>Booking</span></h1>
+        </div>
+        
+        <div class="forgot-header">
+            <h2>Lupa Kata Sandi?</h2>
+            <p>Jangan khawatir! Masukkan email Anda dan kami akan mengirimkan instruksi untuk mereset kata sandi Anda.</p>
+        </div>
+
+        <div class="steps">
+            <h3><i class="fas fa-info-circle"></i> Cara reset kata sandi:</h3>
+            <ol>
+                <li>Masukkan alamat email yang terdaftar</li>
+                <li>Kami akan mengirimkan link reset ke email Anda</li>
+                <li>Klik link tersebut dan buat kata sandi baru</li>
+                <li>Login dengan kata sandi baru Anda</li>
+            </ol>
+        </div>
+        
+        <div id="successMessage" class="message success">
+            <i class="fas fa-check-circle"></i>
+            <span>Email instruksi reset kata sandi telah dikirim! Silakan periksa inbox Anda.</span>
+        </div>
+        
+        <div id="errorMessage" class="message error">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>Email tidak terdaftar dalam sistem kami. Silakan coba lagi.</span>
+        </div>
+        
+        <form id="forgotForm">
+            <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Masukkan email Anda" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-paper-plane"></i> Kirim Instruksi Reset
+            </button>
+        </form>
+        
+        <div class="back-to-login">
+            <a href="masuk.html">
+                <i class="fas fa-arrow-left"></i> Kembali ke Halaman Login
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('forgotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Validasi sederhana
+            if (!email) {
+                alert('Harap masukkan alamat email!');
+                return;
+            }
+            
+            // Simulasi pengiriman email reset
+            // Di aplikasi nyata, ini akan mengirim permintaan ke server
+            
+            // Sembunyikan pesan sebelumnya
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Simulasi: 80% berhasil, 20% error (email tidak ditemukan)
+            const isSuccess = Math.random() > 0.2;
+            
+            if (isSuccess) {
+                successMessage.style.display = 'block';
+                // Reset form
+                document.getElementById('forgotForm').reset();
+            } else {
+                errorMessage.style.display = 'block';
+            }
+            
+            // Scroll ke atas untuk melihat pesan
+            window.scrollTo(0, 0);
+        });
+
+        // Validasi email real-time
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (email && !emailRegex.test(email)) {
+                this.style.borderColor = '#e53e3e';
+                this.style.boxShadow = '0 0 0 2px rgba(229, 62, 62, 0.2)';
+            } else {
+                this.style.borderColor = '#ddd';
+                this.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
